@@ -1,0 +1,10 @@
+binary_search(List, X) :-
+ append(Left, [Mid|Right], List),
+ X =< Mid,
+ binary_search(Left, X).
+binary_search(List, X) :-
+ append(Left, [Mid|_], List),
+ X > Mid,
+ binary_search(Right, X).
+?-binary_search([1, 3, 5, 7, 9], 5).
+-----------------------
